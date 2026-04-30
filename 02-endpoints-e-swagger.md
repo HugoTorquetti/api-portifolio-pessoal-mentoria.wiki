@@ -26,6 +26,13 @@ Principais grupos de endpoints:
 - comentarios: `/api/recipes/:id/comments`
 - avaliacoes: `/api/recipes/:id/ratings`
 
+Endpoints de autenticacao:
+
+- `POST /api/auth/register`: cadastra um visitante como usuario comum
+- `POST /api/auth/login`: autentica o usuario e retorna um JWT
+
+Para testar endpoints protegidos no Swagger, use o botao `Authorize` e informe o JWT retornado no login.
+
 Endpoints principais de receitas:
 
 - `GET /api/recipes`: lista receitas ativas em formato de previa
