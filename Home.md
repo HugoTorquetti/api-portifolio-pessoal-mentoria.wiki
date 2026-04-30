@@ -1,14 +1,14 @@
-# Wiki - Receitas da Vó
+# Receitas da Vo - API
 
-## Índice
-- [01. Visão do Produto](01-visao-do-produto)
-- [02. Perfis e Regras de Negócio](02-perfis-e-regras-de-negocio)
-- [03. Estratégia de Testes](03-estrategia-de-testes)
-- [04. Plano de Testes](04-plano-de-testes)
-- [05. Casos de Teste](05-casos-de-teste)
-- [06. Matriz de Rastreabilidade](06-matriz-de-rastreabilidade)
-- [07. Fluxo de Defeitos](07-fluxo-de-defeitos)
-- [08. Estratégia de CI-CD](08-estrategia-de-ci-cd)
+Esta Wiki documenta somente a API do projeto Receitas da Vo.
 
-## Observação
-Este conteúdo foi preparado no repositório para posterior publicação na `GitHub Wiki`.
+Documentacao de produto, frontend, BFF, E2E, bugs de interface, epicos e user stories ficam no repositorio:
+
+[frontend-portifolio-pessoal-mentoria](https://github.com/HugoTorquetti/frontend-portifolio-pessoal-mentoria)
+
+## Indice
+
+- [01. Visao da API](01-visao-da-api)
+- [02. Endpoints e Swagger](02-endpoints-e-swagger)
+- [03. Testes da API](03-testes-da-api)
+- [04. CI da API](04-ci-da-api)
