@@ -21,3 +21,13 @@ npm run test:api
 ```
 
 Testes E2E com Cypress ficam no repositorio frontend/BFF.
+
+Cobertura atual de receitas:
+
+- publicacao de receita por admin
+- substituicao completa de receita com `PUT`
+- bloqueio de `PUT` sem todos os campos obrigatorios
+- atualizacao parcial de receita com `PATCH`
+- bloqueio de `PATCH` sem campos validos de receita
+- bloqueio de operacoes administrativas para usuario comum
+- exclusao com soft delete

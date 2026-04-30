@@ -25,3 +25,12 @@ Principais grupos de endpoints:
 - favoritos: `/api/recipes/:id/favorite`, `/api/me/favorites`
 - comentarios: `/api/recipes/:id/comments`
 - avaliacoes: `/api/recipes/:id/ratings`
+
+Endpoints principais de receitas:
+
+- `GET /api/recipes`: lista receitas ativas em formato de previa
+- `GET /api/recipes/:id`: consulta detalhes da receita, com previa para visitante e receita completa para usuario autenticado
+- `POST /api/recipes`: publica uma nova receita, permitido apenas para admin
+- `PUT /api/recipes/:id`: substitui uma receita existente, exigindo todos os campos obrigatorios
+- `PATCH /api/recipes/:id`: atualiza parcialmente uma receita existente, permitindo enviar apenas os campos que precisam ser alterados
+- `DELETE /api/recipes/:id`: exclui uma receita com soft delete, permitido apenas para admin
