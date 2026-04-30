@@ -7,8 +7,6 @@
 | Identificador unico | PT-API-001 |
 | Organizacao emissora | Projeto Receitas da Vo |
 | Autor | HugoTorquetti / QA |
-| Autoridade de aprovacao | HugoTorquetti |
-| Status | Aprovado |
 | Versao | 1.0 |
 | Data | 2026-04-30 |
 | Base normativa | ISO/IEC/IEEE 29119-3:2021 - Test documentation |
@@ -118,8 +116,6 @@ Restricoes:
 
 ## Estrategia de teste
 
-Na ISO/IEC/IEEE 29119-3, a estrategia de teste e um componente do Plano de Testes. Neste projeto, a estrategia sera mantida nesta secao para concentrar o planejamento de qualidade em um unico artefato.
-
 ### Objetivos da estrategia
 
 - validar que a API atende as User Stories documentadas no Project da API
@@ -127,7 +123,7 @@ Na ISO/IEC/IEEE 29119-3, a estrategia de teste e um componente do Plano de Teste
 - validar comportamento dos endpoints REST
 - confirmar a diferenca entre PUT e PATCH
 - garantir que visitantes, usuarios e admins tenham acessos corretos
-- manter evidencia automatizada para apresentacao academica
+- manter evidencia automatizada
 
 ### Itens de teste
 
@@ -260,7 +256,7 @@ npm run test:smoke
 | API inicial | 2026-04-30 | Concluido |
 | Swagger | 2026-04-30 | Concluido |
 | Testes automatizados | 2026-04-30 | Concluido |
-| Documentacao ISO adaptada | 2026-04-30 | Em elaboracao |
+| Documentacao ISO 29119 | 2026-04-30 | Em elaboracao |
 | Entrega academica | 2026-05-03 | Planejado |
 
 ## Criterios de entrada
