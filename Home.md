@@ -12,3 +12,5 @@ Documentacao de produto, frontend, BFF, E2E, bugs de interface, epicos e user st
 - [02. Endpoints e Swagger](02-endpoints-e-swagger)
 - [03. Testes da API](03-testes-da-api)
 - [04. CI da API](04-ci-da-api)
+- [05. Plano de Testes da API](05-plano-de-testes-da-api)
+- [06. Casos de Teste da API](06-casos-de-teste-da-api)
