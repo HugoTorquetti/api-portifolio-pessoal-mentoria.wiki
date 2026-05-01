@@ -61,6 +61,7 @@ Estao fora do escopo:
 | Soft delete | Exclusao logica do registro, sem remocao fisica do JSON |
 | Test case | Caso de teste com condicoes, entradas, passos e resultados esperados |
 | Incident report | Registro de incidente, bug ou defeito identificado durante testes |
+| VADER | Heuristica para testes de API baseada em Verbo HTTP, Autenticacao/Autorizacao, Dados, Erros e Responsividade |
 
 ## Contexto dos testes
 
@@ -113,6 +114,8 @@ Restricoes:
 | R-003 | Swagger ficar divergente da API | Alto | Medio | Validar contrato no smoke test e atualizar Wiki a cada mudanca |
 | R-004 | PUT e PATCH confundidos durante uso | Medio | Medio | Documentar diferenca e cobrir ambos em testes |
 | R-005 | Usuario comum acessar operacoes administrativas | Alto | Baixo | Cobrir cenarios 403 em testes de API |
+| R-006 | Endpoint aceitar verbo HTTP indevido | Medio | Baixo | Aplicar heuristica VADER e validar comportamento para metodo nao implementado |
+| R-007 | API responder lentamente em fluxo essencial | Medio | Baixo | Definir limite simples de responsividade para smoke tests |
 
 ## Estrategia de teste
 
@@ -186,6 +189,17 @@ Restricoes:
 | Teste baseado em requisitos | User Stories e criterios Gherkin do Project |
 | Teste baseado em risco | Priorizacao de JWT, admin, soft delete e PATCH |
 | Teste de contrato | Validacao do Swagger/OpenAPI |
+| Heuristica VADER | Verbo HTTP, Autenticacao/Autorizacao, Dados, Erros e Responsividade |
+
+### Aplicacao da heuristica VADER
+
+| Dimensao | Aplicacao na API | Evidencia esperada |
+| --- | --- | --- |
+| V - Verbo HTTP | Verificar se endpoints respondem ao verbo correto e nao aceitam combinacoes nao implementadas | Testes de API para metodo indevido retornando erro controlado |
+| A - Autenticacao e Autorizacao | Validar JWT ausente, JWT invalido, usuario comum, admin e visitante | Testes `401` e `403` |
+| D - Dados | Validar payload valido, obrigatorio, invalido, parcial e recurso inexistente | Testes `200`, `201`, `400`, `404` |
+| E - Erros | Validar status code e mensagem de erro sem stack trace exposto | Assertions de resposta nos testes negativos |
+| R - Responsividade | Validar que endpoints essenciais respondem dentro de limite aceitavel para o contexto academico | Testes smoke com limite de tempo simples |
 
 ### Abordagem de automacao
 
@@ -229,6 +243,7 @@ npm run test:smoke
 | Defeitos abertos | GitHub Issues |
 | Defeitos fechados | GitHub Issues |
 | Cobertura funcional | Mapeamento US x Caso de Teste |
+| Tempo de resposta de smoke | Duracao observada em endpoints essenciais |
 
 ## Atividades e estimativas
 
@@ -273,6 +288,7 @@ npm run test:smoke
 - Swagger acessivel e coerente com endpoints implementados
 - Wiki contendo plano, estrategia e casos de teste
 - CI executado com sucesso no GitHub Actions
+- dimensoes VADER documentadas e refletidas nos casos de teste aplicaveis
 - defeitos criticos ou altos resolvidos ou explicitamente documentados
 
 ## Entregaveis de teste

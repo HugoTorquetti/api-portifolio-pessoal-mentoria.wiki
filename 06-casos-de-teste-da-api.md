@@ -66,6 +66,8 @@ Os casos cobrem:
 | COV-017 | Avaliacao | US17 | Nota fora da regra |
 | COV-018 | Suite automatizada | US18 | Falta de regressao |
 | COV-019 | CI | US19 | Alteracoes sem quality gate |
+| COV-020 | Verbo HTTP indevido | US18 | Endpoint aceitar metodo nao implementado |
+| COV-021 | Responsividade basica | US18 | API responder lentamente em fluxo essencial |
 
 ## Casos de teste
 
@@ -93,6 +95,34 @@ Os casos cobrem:
 | Dados de teste | N/A |
 | Procedimento | Enviar `GET /api-docs.json` |
 | Resultado esperado | Status `200` e documento OpenAPI retornado |
+| Automacao | `tests/smoke/health.test.js` |
+
+### CT-API-002A - Validar responsividade do health check
+
+| Campo | Valor |
+| --- | --- |
+| Objetivo | Verificar se um endpoint essencial responde dentro de tempo aceitavel |
+| Prioridade | Media |
+| Cobertura | COV-021 |
+| Heuristica | VADER - R |
+| Pre-condicoes | API em execucao |
+| Dados de teste | N/A |
+| Procedimento | Enviar `GET /api/health` e medir tempo de resposta |
+| Resultado esperado | Status `200` em ate 1000 ms no ambiente de teste |
+| Automacao | `tests/smoke/health.test.js` |
+
+### CT-API-002B - Validar verbo HTTP indevido em rota conhecida
+
+| Campo | Valor |
+| --- | --- |
+| Objetivo | Verificar se a API nao aceita verbo HTTP nao implementado para rota conhecida |
+| Prioridade | Media |
+| Cobertura | COV-020 |
+| Heuristica | VADER - V |
+| Pre-condicoes | API em execucao |
+| Dados de teste | N/A |
+| Procedimento | Enviar `PATCH /api/health` |
+| Resultado esperado | Status `404` e mensagem controlada de recurso nao encontrado |
 | Automacao | `tests/smoke/health.test.js` |
 
 ### CT-API-003 - Cadastrar usuario comum com sucesso
@@ -128,6 +158,7 @@ Os casos cobrem:
 | Objetivo | Validar login e emissao de JWT |
 | Prioridade | Alta |
 | Cobertura | COV-004 |
+| Heuristica | VADER - A, D, E |
 | Pre-condicoes | Usuario cadastrado na massa |
 | Dados de teste | `usuario@receitasdavo.com` / `usuario123` |
 | Procedimento | Enviar `POST /api/auth/login` |
@@ -141,6 +172,7 @@ Os casos cobrem:
 | Objetivo | Validar bloqueio de acesso nao autenticado |
 | Prioridade | Alta |
 | Cobertura | COV-005 |
+| Heuristica | VADER - A, E |
 | Pre-condicoes | API em execucao |
 | Dados de teste | `Bearer token-invalido` |
 | Procedimento | Enviar requisicao para rota protegida |
@@ -184,7 +216,7 @@ Os casos cobrem:
 | Dados de teste | Receita id `1` |
 | Procedimento | Enviar `GET /api/recipes/1` sem Authorization |
 | Resultado esperado | Status `200`, access `preview` e sem campo `steps` |
-| Automacao | `tests/api/recipes.test.js` |
+| Automacao | `tests/api/recipesAsUser.test.js` |
 
 ### CT-API-010 - Consultar receita completa autenticado
 
@@ -197,7 +229,7 @@ Os casos cobrem:
 | Dados de teste | Receita id `1` |
 | Procedimento | Enviar `GET /api/recipes/1` com Bearer token |
 | Resultado esperado | Status `200`, access `complete` e campos completos da receita |
-| Automacao | `tests/api/recipes.test.js` |
+| Automacao | `tests/api/recipesAsUser.test.js` |
 
 ### CT-API-011 - Publicar receita como admin
 
@@ -210,7 +242,7 @@ Os casos cobrem:
 | Dados de teste | Payload completo de receita |
 | Procedimento | Enviar `POST /api/recipes` |
 | Resultado esperado | Status `201` e receita criada |
-| Automacao | `tests/api/admin.test.js` |
+| Automacao | `tests/api/recipesAsAdmin.test.js` |
 
 ### CT-API-012 - Substituir receita completa com PUT
 
@@ -219,11 +251,12 @@ Os casos cobrem:
 | Objetivo | Validar substituicao completa de receita |
 | Prioridade | Alta |
 | Cobertura | COV-011 |
+| Heuristica | VADER - V, A, D, E |
 | Pre-condicoes | Admin autenticado e receita existente |
 | Dados de teste | Payload com todos os campos obrigatorios |
 | Procedimento | Enviar `PUT /api/recipes/1` |
 | Resultado esperado | Status `200` e receita atualizada |
-| Automacao | `tests/api/admin.test.js` |
+| Automacao | `tests/api/recipesAsAdmin.test.js` |
 
 ### CT-API-013 - Bloquear PUT parcial
 
@@ -232,11 +265,12 @@ Os casos cobrem:
 | Objetivo | Garantir que PUT exige payload completo |
 | Prioridade | Alta |
 | Cobertura | COV-011 |
+| Heuristica | VADER - V, D, E |
 | Pre-condicoes | Admin autenticado |
 | Dados de teste | Payload apenas com `title` |
 | Procedimento | Enviar `PUT /api/recipes/1` |
 | Resultado esperado | Status `400` e mensagem de campos obrigatorios |
-| Automacao | `tests/api/admin.test.js` |
+| Automacao | `tests/api/recipesAsAdmin.test.js` |
 
 ### CT-API-014 - Atualizar parcialmente receita com PATCH
 
@@ -245,11 +279,12 @@ Os casos cobrem:
 | Objetivo | Validar atualizacao parcial de receita |
 | Prioridade | Alta |
 | Cobertura | COV-012 |
+| Heuristica | VADER - V, A, D, E |
 | Pre-condicoes | Admin autenticado e receita existente |
 | Dados de teste | Payload apenas com `title` |
 | Procedimento | Enviar `PATCH /api/recipes/1` |
 | Resultado esperado | Status `200`, titulo atualizado e demais campos preservados |
-| Automacao | `tests/api/admin.test.js` |
+| Automacao | `tests/api/recipesAsAdmin.test.js` |
 
 ### CT-API-015 - Bloquear PATCH sem campos validos
 
@@ -258,11 +293,12 @@ Os casos cobrem:
 | Objetivo | Validar rejeicao de payload sem campos aceitos |
 | Prioridade | Media |
 | Cobertura | COV-012 |
+| Heuristica | VADER - V, D, E |
 | Pre-condicoes | Admin autenticado |
 | Dados de teste | Payload com `id` |
 | Procedimento | Enviar `PATCH /api/recipes/1` |
 | Resultado esperado | Status `400` e lista de campos permitidos |
-| Automacao | `tests/api/admin.test.js` |
+| Automacao | `tests/api/recipesAsAdmin.test.js` |
 
 ### CT-API-016 - Excluir receita com soft delete
 
@@ -275,7 +311,7 @@ Os casos cobrem:
 | Dados de teste | Receita id `1` |
 | Procedimento | Enviar `DELETE /api/recipes/1` |
 | Resultado esperado | `deletedAt` preenchido e receita fora da listagem publica |
-| Automacao | `tests/api/admin.test.js` |
+| Automacao | `tests/api/recipesAsAdmin.test.js` |
 
 ### CT-API-017 - Bloquear usuario comum em operacao admin
 
@@ -288,7 +324,7 @@ Os casos cobrem:
 | Dados de teste | Token de `usuario@receitasdavo.com` |
 | Procedimento | Tentar criar, alterar ou excluir receita |
 | Resultado esperado | Status `403` |
-| Automacao | `tests/api/admin.test.js` |
+| Automacao | `tests/api/recipesAsAdmin.test.js` |
 
 ### CT-API-018 - Favoritar e remover favorito
 
@@ -301,7 +337,7 @@ Os casos cobrem:
 | Dados de teste | Receita id `1` |
 | Procedimento | Enviar `POST /favorite` e depois `DELETE /favorite` |
 | Resultado esperado | Receita adicionada e depois removida dos favoritos |
-| Automacao | `tests/api/recipes.test.js` |
+| Automacao | `tests/api/recipesAsUser.test.js` |
 
 ### CT-API-019 - Comentar, editar e excluir comentario
 
@@ -314,7 +350,7 @@ Os casos cobrem:
 | Dados de teste | Texto do comentario |
 | Procedimento | Criar, editar e excluir comentario |
 | Resultado esperado | Comentario criado, atualizado e removido conforme permissao |
-| Automacao | `tests/api/recipes.test.js` |
+| Automacao | `tests/api/recipesAsUser.test.js` |
 
 ### CT-API-020 - Bloquear usuario comum em comentario de terceiro
 
@@ -327,7 +363,7 @@ Os casos cobrem:
 | Dados de teste | Dois usuarios comuns |
 | Procedimento | Tentar editar ou excluir comentario de terceiro |
 | Resultado esperado | Status `403` |
-| Automacao | `tests/api/recipes.test.js` |
+| Automacao | `tests/api/recipesAsUser.test.js` |
 
 ### CT-API-021 - Avaliar receita
 
@@ -340,7 +376,7 @@ Os casos cobrem:
 | Dados de teste | `value: 5` |
 | Procedimento | Enviar `POST /api/recipes/1/ratings` |
 | Resultado esperado | Status `201` e avaliacao registrada |
-| Automacao | `tests/api/recipes.test.js` |
+| Automacao | `tests/api/recipesAsUser.test.js` |
 
 ## Rastreabilidade dos testes automatizados
 
@@ -348,8 +384,8 @@ Os casos cobrem:
 | --- | --- |
 | `tests/smoke/health.test.js` | Health check e OpenAPI |
 | `tests/api/auth.test.js` | Cadastro, login JWT e protecao de rotas |
-| `tests/api/admin.test.js` | CRUD administrativo, PUT, PATCH, soft delete e permissoes |
-| `tests/api/recipes.test.js` | Consulta, favoritos, comentarios e avaliacoes |
+| `tests/api/recipesAsAdmin.test.js` | CRUD administrativo, PUT, PATCH, soft delete e permissoes |
+| `tests/api/recipesAsUser.test.js` | Consulta, favoritos, comentarios e avaliacoes |
 | `tests/unit/recipeService.test.js` | Listagem e filtro de receitas |
 
 ## Resultado esperado da suite
