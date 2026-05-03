@@ -9,8 +9,8 @@
 | Autor | HugoTorquetti / QA |
 | Autoridade de aprovacao | HugoTorquetti |
 | Status | Aprovado |
-| Versao | 1.0 |
-| Data | 2026-04-30 |
+| Versao | 1.1 |
+| Data | 2026-05-03 |
 | Documento relacionado | PT-API-001 - Plano de Testes da API |
 | Base normativa | ISO/IEC/IEEE 29119-3:2021 - Test documentation |
 
@@ -19,6 +19,7 @@
 | Versao | Data | Alteracao | Responsavel |
 | --- | --- | --- | --- |
 | 1.0 | 2026-04-30 | Criacao da especificacao dos casos de teste da API | HugoTorquetti / QA |
+| 1.1 | 2026-05-03 | Atualizacao dos itens de cobertura para nova estrutura (US01-US10); consolidacao de COV-006/007 em US04, COV-008/009 em US05, COV-011/012 em US07, COV-015/017 em US09 | HugoTorquetti / QA |
 
 ## Introducao
 
@@ -47,27 +48,19 @@ Os casos cobrem:
 
 | ID | Item de cobertura | User Story | Risco associado |
 | --- | --- | --- | --- |
-| COV-001 | Health check | US01 | API indisponivel |
-| COV-002 | Swagger/OpenAPI | US02 | Contrato desatualizado |
-| COV-003 | Cadastro de usuario | US03 | Usuario criado incorretamente |
-| COV-004 | Login JWT | US04 | Token invalido ou inseguro |
-| COV-005 | Protecao de rotas | US05 | Acesso nao autorizado |
-| COV-006 | Listagem de receitas | US06 | Catalogo incorreto |
-| COV-007 | Busca e filtro | US07 | Resultado inconsistente |
-| COV-008 | Previa para visitante | US08 | Exposicao indevida da receita completa |
-| COV-009 | Receita completa autenticada | US09 | Usuario logado sem acesso completo |
-| COV-010 | Publicacao por admin | US10 | Criacao indevida ou incompleta |
-| COV-011 | PUT completo | US11 | Substituicao parcial indevida |
-| COV-012 | PATCH parcial | US12 | Campo parcial nao atualizado |
-| COV-013 | Soft delete | US13 | Receita removida ainda visivel |
-| COV-014 | Bloqueio de usuario comum | US14 | Elevacao indevida de privilegio |
-| COV-015 | Favoritos | US15 | Lista afetiva inconsistente |
-| COV-016 | Comentarios | US16 | Edicao/exclusao indevida |
-| COV-017 | Avaliacao | US17 | Nota fora da regra |
-| COV-018 | Suite automatizada | US18 | Falta de regressao |
-| COV-019 | CI | US19 | Alteracoes sem quality gate |
-| COV-020 | Verbo HTTP indevido | US18 | Endpoint aceitar metodo nao implementado |
-| COV-021 | Responsividade basica | US18 | API responder lentamente em fluxo essencial |
+| COV-001 | Health check e contrato OpenAPI | — (cobertura tecnica) | API indisponivel / contrato desatualizado |
+| COV-002 | Cadastro de usuario | US01 | Usuario criado incorretamente |
+| COV-003 | Login JWT | US02 | Token invalido ou inseguro |
+| COV-004 | Protecao de rotas | US03 | Acesso nao autorizado |
+| COV-005 | Listagem, busca e filtro de receitas | US04 | Catalogo incorreto ou resultado inconsistente |
+| COV-006 | Visualizacao por nivel de acesso | US05 | Exposicao indevida da receita completa |
+| COV-007 | Publicacao de receita por admin | US06 | Criacao indevida ou incompleta |
+| COV-008 | Atualizacao de receita (PUT e PATCH) | US07 | Substituicao parcial indevida ou campo nao atualizado |
+| COV-009 | Soft delete | US08 | Receita removida ainda visivel |
+| COV-010 | Favoritos e avaliacao | US09 | Lista afetiva inconsistente ou nota fora da regra |
+| COV-011 | Comentarios | US10 | Edicao ou exclusao indevida |
+| COV-012 | Verbo HTTP indevido | — (VADER - V) | Endpoint aceitar metodo nao implementado |
+| COV-013 | Responsividade basica | — (VADER - R) | API responder lentamente em fluxo essencial |
 
 ## Casos de teste
 
@@ -90,7 +83,7 @@ Os casos cobrem:
 | --- | --- |
 | Objetivo | Verificar se o contrato OpenAPI esta disponivel |
 | Prioridade | Alta |
-| Cobertura | COV-002 |
+| Cobertura | COV-001 |
 | Pre-condicoes | API em execucao |
 | Dados de teste | N/A |
 | Procedimento | Enviar `GET /api-docs.json` |
@@ -103,7 +96,7 @@ Os casos cobrem:
 | --- | --- |
 | Objetivo | Verificar se um endpoint essencial responde dentro de tempo aceitavel |
 | Prioridade | Media |
-| Cobertura | COV-021 |
+| Cobertura | COV-013 |
 | Heuristica | VADER - R |
 | Pre-condicoes | API em execucao |
 | Dados de teste | N/A |
@@ -117,7 +110,7 @@ Os casos cobrem:
 | --- | --- |
 | Objetivo | Verificar se a API nao aceita verbo HTTP nao implementado para rota conhecida |
 | Prioridade | Media |
-| Cobertura | COV-020 |
+| Cobertura | COV-012 |
 | Heuristica | VADER - V |
 | Pre-condicoes | API em execucao |
 | Dados de teste | N/A |
@@ -131,7 +124,7 @@ Os casos cobrem:
 | --- | --- |
 | Objetivo | Validar cadastro de visitante como usuario comum |
 | Prioridade | Alta |
-| Cobertura | COV-003 |
+| Cobertura | COV-002 |
 | Pre-condicoes | Email ainda nao cadastrado |
 | Dados de teste | Nome, email valido e senha |
 | Procedimento | Enviar `POST /api/auth/register` |
@@ -144,7 +137,7 @@ Os casos cobrem:
 | --- | --- |
 | Objetivo | Validar regra de formato de email |
 | Prioridade | Alta |
-| Cobertura | COV-003 |
+| Cobertura | COV-002 |
 | Pre-condicoes | API em execucao |
 | Dados de teste | `luke@jedi` |
 | Procedimento | Enviar `POST /api/auth/register` com email invalido |
@@ -157,7 +150,7 @@ Os casos cobrem:
 | --- | --- |
 | Objetivo | Validar login e emissao de JWT |
 | Prioridade | Alta |
-| Cobertura | COV-004 |
+| Cobertura | COV-003 |
 | Heuristica | VADER - A, D, E |
 | Pre-condicoes | Usuario cadastrado na massa |
 | Dados de teste | `usuario@receitasdavo.com` / `usuario123` |
@@ -171,7 +164,7 @@ Os casos cobrem:
 | --- | --- |
 | Objetivo | Validar bloqueio de acesso nao autenticado |
 | Prioridade | Alta |
-| Cobertura | COV-005 |
+| Cobertura | COV-004 |
 | Heuristica | VADER - A, E |
 | Pre-condicoes | API em execucao |
 | Dados de teste | `Bearer token-invalido` |
@@ -185,7 +178,7 @@ Os casos cobrem:
 | --- | --- |
 | Objetivo | Validar listagem de receitas em formato de previa |
 | Prioridade | Alta |
-| Cobertura | COV-006 |
+| Cobertura | COV-005 |
 | Pre-condicoes | Existem receitas ativas |
 | Dados de teste | Massa inicial do JSON |
 | Procedimento | Enviar `GET /api/recipes` |
@@ -198,7 +191,7 @@ Os casos cobrem:
 | --- | --- |
 | Objetivo | Validar filtro por categoria |
 | Prioridade | Media |
-| Cobertura | COV-007 |
+| Cobertura | COV-005 |
 | Pre-condicoes | Existem receitas categorizadas |
 | Dados de teste | Categoria `Bolos` |
 | Procedimento | Enviar `GET /api/recipes?category=Bolos` |
@@ -211,7 +204,7 @@ Os casos cobrem:
 | --- | --- |
 | Objetivo | Garantir que visitante nao acessa receita completa |
 | Prioridade | Alta |
-| Cobertura | COV-008 |
+| Cobertura | COV-006 |
 | Pre-condicoes | Visitante sem token |
 | Dados de teste | Receita id `1` |
 | Procedimento | Enviar `GET /api/recipes/1` sem Authorization |
@@ -224,7 +217,7 @@ Os casos cobrem:
 | --- | --- |
 | Objetivo | Validar acesso completo a receita por usuario autenticado |
 | Prioridade | Alta |
-| Cobertura | COV-009 |
+| Cobertura | COV-006 |
 | Pre-condicoes | Usuario autenticado com JWT valido |
 | Dados de teste | Receita id `1` |
 | Procedimento | Enviar `GET /api/recipes/1` com Bearer token |
@@ -237,7 +230,7 @@ Os casos cobrem:
 | --- | --- |
 | Objetivo | Validar publicacao de receita por admin |
 | Prioridade | Alta |
-| Cobertura | COV-010 |
+| Cobertura | COV-007 |
 | Pre-condicoes | Admin autenticado |
 | Dados de teste | Payload completo de receita |
 | Procedimento | Enviar `POST /api/recipes` |
@@ -250,7 +243,7 @@ Os casos cobrem:
 | --- | --- |
 | Objetivo | Validar substituicao completa de receita |
 | Prioridade | Alta |
-| Cobertura | COV-011 |
+| Cobertura | COV-008 |
 | Heuristica | VADER - V, A, D, E |
 | Pre-condicoes | Admin autenticado e receita existente |
 | Dados de teste | Payload com todos os campos obrigatorios |
@@ -264,7 +257,7 @@ Os casos cobrem:
 | --- | --- |
 | Objetivo | Garantir que PUT exige payload completo |
 | Prioridade | Alta |
-| Cobertura | COV-011 |
+| Cobertura | COV-008 |
 | Heuristica | VADER - V, D, E |
 | Pre-condicoes | Admin autenticado |
 | Dados de teste | Payload apenas com `title` |
@@ -278,7 +271,7 @@ Os casos cobrem:
 | --- | --- |
 | Objetivo | Validar atualizacao parcial de receita |
 | Prioridade | Alta |
-| Cobertura | COV-012 |
+| Cobertura | COV-008 |
 | Heuristica | VADER - V, A, D, E |
 | Pre-condicoes | Admin autenticado e receita existente |
 | Dados de teste | Payload apenas com `title` |
@@ -292,7 +285,7 @@ Os casos cobrem:
 | --- | --- |
 | Objetivo | Validar rejeicao de payload sem campos aceitos |
 | Prioridade | Media |
-| Cobertura | COV-012 |
+| Cobertura | COV-008 |
 | Heuristica | VADER - V, D, E |
 | Pre-condicoes | Admin autenticado |
 | Dados de teste | Payload com `id` |
@@ -306,7 +299,7 @@ Os casos cobrem:
 | --- | --- |
 | Objetivo | Validar exclusao logica de receita |
 | Prioridade | Alta |
-| Cobertura | COV-013 |
+| Cobertura | COV-009 |
 | Pre-condicoes | Admin autenticado e receita ativa |
 | Dados de teste | Receita id `1` |
 | Procedimento | Enviar `DELETE /api/recipes/1` |
@@ -319,7 +312,7 @@ Os casos cobrem:
 | --- | --- |
 | Objetivo | Validar controle de autorizacao |
 | Prioridade | Alta |
-| Cobertura | COV-014 |
+| Cobertura | COV-007, COV-008, COV-009 |
 | Pre-condicoes | Usuario comum autenticado |
 | Dados de teste | Token de `usuario@receitasdavo.com` |
 | Procedimento | Tentar criar, alterar ou excluir receita |
@@ -332,7 +325,7 @@ Os casos cobrem:
 | --- | --- |
 | Objetivo | Validar fluxo de favoritos |
 | Prioridade | Media |
-| Cobertura | COV-015 |
+| Cobertura | COV-010 |
 | Pre-condicoes | Usuario autenticado e receita existente |
 | Dados de teste | Receita id `1` |
 | Procedimento | Enviar `POST /favorite` e depois `DELETE /favorite` |
@@ -345,7 +338,7 @@ Os casos cobrem:
 | --- | --- |
 | Objetivo | Validar ciclo de vida de comentarios |
 | Prioridade | Alta |
-| Cobertura | COV-016 |
+| Cobertura | COV-011 |
 | Pre-condicoes | Usuario autenticado e receita existente |
 | Dados de teste | Texto do comentario |
 | Procedimento | Criar, editar e excluir comentario |
@@ -358,7 +351,7 @@ Os casos cobrem:
 | --- | --- |
 | Objetivo | Validar regra de autoria em comentarios |
 | Prioridade | Alta |
-| Cobertura | COV-016 |
+| Cobertura | COV-011 |
 | Pre-condicoes | Comentario criado por outro usuario |
 | Dados de teste | Dois usuarios comuns |
 | Procedimento | Tentar editar ou excluir comentario de terceiro |
@@ -371,7 +364,7 @@ Os casos cobrem:
 | --- | --- |
 | Objetivo | Validar criacao de avaliacao |
 | Prioridade | Media |
-| Cobertura | COV-017 |
+| Cobertura | COV-010 |
 | Pre-condicoes | Usuario autenticado e receita existente |
 | Dados de teste | `value: 5` |
 | Procedimento | Enviar `POST /api/recipes/1/ratings` |
@@ -382,11 +375,11 @@ Os casos cobrem:
 
 | Arquivo | Cobertura principal |
 | --- | --- |
-| `tests/smoke/health.test.js` | Health check e OpenAPI |
-| `tests/api/auth.test.js` | Cadastro, login JWT e protecao de rotas |
-| `tests/api/recipesAsAdmin.test.js` | CRUD administrativo, PUT, PATCH, soft delete e permissoes |
-| `tests/api/recipesAsUser.test.js` | Consulta, favoritos, comentarios e avaliacoes |
-| `tests/unit/recipeService.test.js` | Listagem e filtro de receitas |
+| `tests/smoke/health.test.js` | COV-001, COV-012, COV-013 |
+| `tests/api/auth.test.js` | COV-002, COV-003, COV-004 |
+| `tests/api/recipesAsAdmin.test.js` | COV-007, COV-008, COV-009 |
+| `tests/api/recipesAsUser.test.js` | COV-006, COV-010, COV-011 |
+| `tests/unit/recipeService.test.js` | COV-005 |
 
 ## Resultado esperado da suite
 

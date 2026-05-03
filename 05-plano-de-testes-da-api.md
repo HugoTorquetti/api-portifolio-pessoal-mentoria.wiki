@@ -7,8 +7,8 @@
 | Identificador unico | PT-API-001 |
 | Organizacao emissora | Projeto Receitas da Vo |
 | Autor | HugoTorquetti / QA |
-| Versao | 1.0 |
-| Data | 2026-04-30 |
+| Versao | 1.1 |
+| Data | 2026-05-03 |
 | Base normativa | ISO/IEC/IEEE 29119-3:2021 - Test documentation |
 
 ## Historico de alteracoes
@@ -16,6 +16,7 @@
 | Versao | Data | Alteracao | Responsavel |
 | --- | --- | --- | --- |
 | 1.0 | 2026-04-30 | Criacao do plano de testes da API | HugoTorquetti / QA |
+| 1.1 | 2026-05-03 | Atualizacao para nova estrutura de epicos (EP01-EP03) e user stories (US01-US10) | HugoTorquetti / QA |
 
 ## Introducao
 
@@ -121,7 +122,7 @@ Restricoes:
 
 ### Objetivos da estrategia
 
-- validar que a API atende as User Stories documentadas no Project da API
+- validar que a API atende as User Stories US01 a US10 documentadas no Project da API
 - reduzir risco de regressao em autenticacao e regras administrativas
 - validar comportamento dos endpoints REST
 - confirmar a diferenca entre PUT e PATCH
@@ -145,19 +146,14 @@ Restricoes:
 - login com JWT
 - bloqueio de credenciais invalidas
 - protecao de rotas autenticadas
-- listagem de receitas
-- busca por texto
-- filtro por categoria
-- previa de receita para visitante
-- receita completa para usuario autenticado
+- health check e contrato Swagger/OpenAPI (cobertura tecnica)
+- listagem de receitas, busca por texto e filtro por categoria
+- visualizacao de receita por nivel de acesso (visitante vs. autenticado)
 - publicacao de receita por admin
-- substituicao completa com PUT
-- atualizacao parcial com PATCH
+- substituicao completa com PUT e atualizacao parcial com PATCH
 - soft delete
-- favoritos
+- favoritos e avaliacoes
 - comentarios
-- avaliacoes
-- Swagger e health check
 
 ### Funcionalidades fora do escopo
 
@@ -271,12 +267,13 @@ npm run test:smoke
 | API inicial | 2026-04-30 | Concluido |
 | Swagger | 2026-04-30 | Concluido |
 | Testes automatizados | 2026-04-30 | Concluido |
-| Documentacao ISO 29119 | 2026-04-30 | Em elaboracao |
+| Documentacao ISO 29119 | 2026-04-30 | Concluido |
+| Reorganizacao de epicos e user stories | 2026-05-03 | Concluido |
 | Entrega academica | 2026-05-03 | Planejado |
 
 ## Criterios de entrada
 
-- requisitos da API documentados em Epicos e User Stories
+- requisitos da API documentados em Epicos e User Stories (EP01-EP03, US01-US10)
 - endpoints disponiveis no Swagger
 - ambiente local com dependencias instaladas
 - massa de teste inicial disponivel
