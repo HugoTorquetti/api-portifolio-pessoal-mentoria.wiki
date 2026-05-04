@@ -1,4 +1,4 @@
-# 05. Plano e Estratégia de Testes Adaptada da API
+# 06. Plano e Estratégia de Testes Adaptada da API
 
 ## Informacoes comuns do documento
 
